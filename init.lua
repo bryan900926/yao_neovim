@@ -2,9 +2,8 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 vim.opt.showmode = false
 
-require("keymaps")
+require("plugins.keymaps")
 -- 1. BASIC SETTINGS
-vim.keymap.set('n', '<leader>t', vim.diagnostic.open_float, { desc = "Open floating diagnostic message" })
 vim.api.nvim_set_hl(0, "LineNr", { fg = "#ffffff" })
 vim.opt.number = true
 vim.opt.shiftwidth = 4
@@ -39,6 +38,7 @@ require("lazy").setup({
     { import = "plugins.tokyonight" },
     { import = "plugins.lsp"},
     { import = "plugins.lualine"},
+    { import = "plugins.smear_cursor"},
     { import = "plugins.autocomplete"},
     { import = "plugins.telescope"},
     { import = "plugins.neotree"},
@@ -52,6 +52,8 @@ vim.g.mapleader = " "
 
 local builtin = require('telescope.builtin')
 
+vim.keymap.set('n', '<leader>t', vim.diagnostic.open_float, { desc = "Open floating diagnostic message" })
+
 -- Find files by name (<Space> + f + f)
 vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
 
@@ -60,6 +62,4 @@ vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live gr
 
 -- Search open buffers (<Space> + f + b)
 vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
-
-
 

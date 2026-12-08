@@ -7,7 +7,11 @@ return {
       vim.lsp.config.clangd = {
           capabilities = capabilities,
       }
-      vim.lsp.enable("clangd")
+      vim.lsp.config.pyright = {
+          capabilities = capabilities,
+      }
+
+      vim.lsp.enable({ "clangd", "pyright" })
     end
   }
  
